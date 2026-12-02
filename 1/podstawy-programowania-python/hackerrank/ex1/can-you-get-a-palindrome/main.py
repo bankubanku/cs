@@ -1,5 +1,5 @@
 # returns palindrome
-def makePalindrome(word): 
+def reverseWord(word): 
     palindrome = ""
     for i in range(len(word)-1, -1, -1):
         palindrome += word[i]
@@ -8,16 +8,14 @@ def makePalindrome(word):
 
 
 # checks on which letter palindrome fails
-# needs testing 
 def wherePalindromeFails(word):
-    palindrome = makePalindrome(word)
+    palindrome = reverseWord(word)
     for i in range(len(word)-1):
         if word[i] != palindrome[i]:
             return i
     return -1
 
 # checks if given word can be a palindrome if up to two chars are deleted
-# needs testing 
 def canBePalindrome(word):
     word = word.lower()
 
@@ -26,13 +24,13 @@ def canBePalindrome(word):
         if whereErr == -1:
             return True
         else:
-            word = word[:whereErr] + word[whereErr + 1]
+            word = word[:whereErr] + word[whereErr + 1:]
     return False
 
 
 
 def main():
-    if canBePalindrome("accccaaaaaaaaaaaa"):
+    if canBePalindrome("cxaxcc"): #ccxaxc
         print("YES")
     else:
         print("NO")
